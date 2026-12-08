@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #090b10;
+  --color-panel: #11141d;
+  --color-panel-elevated: #171b27;
+  --color-locked: #181c28;
+  --color-amber-coin: #ffb000;
+  --color-amber-coin-hover: #ffc233;
+  --color-amber-coin-pressed: #e09b00;
+  --color-ink: #f5f7fb;
+  --color-ink-secondary: #9da7ba;
+  --color-ink-muted: #5c657a;
+
+  --font-sans: var(--font-space-grotesk), var(--font-noto-sans-sc), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #090b10;
+  color: #f5f7fb;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #090b10;
+  color: #f5f7fb;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile arcade cabinet micro-scanlines (applied strictly to non-scrolling overlays / cards) */
+.arcade-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Subtle diagonal vault seal stripe for locked No. 02-100 bays */
+.vault-sealed-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+/* Locked blind-box horizontal shake feedback */
+@keyframes vault-locked-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  32% {
+    transform: translate3d(6px, 0, 0);
+  }
+  48% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  64% {
+    transform: translate3d(4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+.animate-locked-shake {
+  animation: vault-locked-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Single backstage marquee */
+@keyframes arcade-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.arcade-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: arcade-marquee 30s linear infinite;
+}
+
+.arcade-marquee-wrap:hover .arcade-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-locked-shake {
+    animation: none;
+  }
+  .arcade-marquee-track {
+    animation: none;
+  }
+}
+
+/* Sound wave visualizer bars */
+@keyframes sound-bar-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar {
+  transform-origin: bottom;
+  animation: sound-bar-bounce 0.9s ease-in-out infinite;
+}
+
+/* Pure CSS animations for 3D mystery cube (avoids WAAPI interrupt edge cases) */
+@keyframes cube-float {
+  0%,
+  100% {
+    transform: rotateX(-24deg) rotateY(34deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-24deg) rotateY(34deg) translateY(-4px);
+  }
+}
+
+@keyframes cube-rattle {
+  0%,
+  100% {
+    transform: rotateX(-24deg) rotateY(34deg) rotateZ(0deg) scale(1.06);
+  }
+  20% {
+    transform: rotateX(-24deg) rotateY(34deg) rotateZ(-6deg) scale(1.1);
+  }
+  40% {
+    transform: rotateX(-24deg) rotateY(34deg) rotateZ(6deg) scale(1.12);
+  }
+  60% {
+    transform: rotateX(-24deg) rotateY(34deg) rotateZ(-5deg) scale(1.1);
+  }
+  80% {
+    transform: rotateX(-24deg) rotateY(34deg) rotateZ(5deg) scale(1.13);
+  }
+}
+
+@keyframes cube-sparkle {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
+
+.animate-cube-float {
+  animation: cube-float 3.1s ease-in-out infinite;
+}
+
+.animate-cube-rattle {
+  animation: cube-rattle 0.38s ease-in-out infinite;
+}
+
+.animate-cube-sparkle {
+  animation: cube-sparkle 2.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-bar {
+    animation: none;
+    transform: scaleY(0.8);
+  }
+  .animate-cube-float,
+  .animate-cube-rattle,
+  .animate-cube-sparkle {
+    animation: none;
+  }
+}
+
+/* Instant paint-safe hero card rise (never blocks SSR/LCP on JS hydration) */
+@keyframes arcade-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-arcade-rise {
+  animation: arcade-rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arcade-rise {
+    animation: none;
+  }
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #ffb000;
+  outline-offset: 2px;
+}
