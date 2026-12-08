@@ -72,7 +72,7 @@ export async function loadOgFonts(text: string): Promise<OgFontEntry[]> {
 
 /**
  * Reads a local public/ asset as an embedded data URI so OG image generation works
- * identically during local dev, static build, and edge/node production.
+ * identically during local dev, static build, and Cloudflare Workers runtime.
  */
 export async function readPublicImageAsDataUrl(publicRelativePath: string): Promise<string | null> {
   try {
@@ -80,8 +80,6 @@ export async function readPublicImageAsDataUrl(publicRelativePath: string): Prom
       return publicRelativePath;
     }
     const cleanRel = publicRelativePath.replace(/^\/+/, "");
-    const absPath = path.join(process.cwd(), "public", cleanRel);
-    const buffer = await readFile(absPath);
     const ext = path.extname(cleanRel).toLowerCase();
     const mime =
       ext === ".png"
@@ -89,7 +87,41 @@ export async function readPublicImageAsDataUrl(publicRelativePath: string): Prom
         : ext === ".webp"
           ? "image/webp"
           : "image/jpeg";
-    return `data:${mime};base64,${buffer.toString("base64")}`;
+
+    let arrayBuffer: ArrayBuffer | null = null;
+
+    // 1. Standard Node.js filesystem (next dev / next build)
+    try {
+      const absPath = path.join(process.cwd(), "public", cleanRel);
+      const buffer = await readFile(absPath);
+      arrayBuffer = buffer.buffer.slice(
+        buffer.byteOffset,
+        buffer.byteOffset + buffer.byteLength
+      ) as ArrayBuffer;
+    } catch {
+      // 2. Cloudflare Workers runtime via ASSETS binding
+      try {
+        const cfModuleId = "cloudflare:" + "workers";
+        const cfWorkers = (await import(
+          /* @vite-ignore */ /* webpackIgnore: true */ cfModuleId
+        )) as {
+          env?: { ASSETS?: { fetch: (input: RequestInfo | URL) => Promise<Response> } };
+        };
+        const assets = cfWorkers?.env?.ASSETS;
+        if (assets) {
+          const assetRes = await assets.fetch(new URL(`https://assets.local/${cleanRel}`));
+          if (assetRes.ok) {
+            arrayBuffer = await assetRes.arrayBuffer();
+          }
+        }
+      } catch {
+        // Fallback handled below
+      }
+    }
+
+    if (!arrayBuffer) return null;
+    const base64 = Buffer.from(arrayBuffer).toString("base64");
+    return `data:${mime};base64,${base64}`;
   } catch {
     return null;
   }

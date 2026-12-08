@@ -172,7 +172,9 @@ export default async function PlayOgImage({
               }}
             />
           ) : (
-            <div style={{ fontSize: 40, color: "#FFB000", fontWeight: 700 }}>NO. {slotStr}</div>
+            <div style={{ display: "flex", fontSize: 40, color: "#FFB000", fontWeight: 700 }}>
+              {`NO. ${slotStr}`}
+            </div>
           )}
         </div>
       </div>
