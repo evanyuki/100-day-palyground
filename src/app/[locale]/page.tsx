@@ -8,7 +8,7 @@ import { FeaturedBentoSection } from "@/components/featured/FeaturedBentoSection
 import { HeroSection } from "@/components/hero/HeroSection";
 import { VaultSection } from "@/components/vault/VaultSection";
 import { buildHomeJsonLd, buildHomeMetadata } from "@/lib/seo";
-import { getCollectionStats } from "@/lib/stats";
+import { getCollectionStats, getNextSealedSlot } from "@/lib/stats";
 
 export async function generateMetadata({
   params,
@@ -55,6 +55,7 @@ export default async function HomePage({
         featuredGames={featuredGames}
         unlockedCount={stats.unlockedCount}
         totalGames={stats.totalGames}
+        nextSealedSlot={getNextSealedSlot()}
       />
 
       <VaultSection

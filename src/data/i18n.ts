@@ -168,7 +168,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       progressLabel: "百款进度",
       sealedRemaining: "还有 {locked} 个怪脑洞正在路上",
       openVaultModalCta: "拉开 100 格盲盒墙",
-      comingSoonTitle: "NO. 02 封条还没撕",
+      comingSoonTitle: "NO. {slot} 封条还没撕",
       comingSoonDesc: "下一款正在实验台调手感。手痒可以点一下，听听锁芯声。",
       comingSoonLockedToast: "真锁着呢！去 X 甩个离谱点子，下一格可能就是你的",
       wishTileTitle: "下一格做什么，你说了算",
@@ -305,7 +305,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       progressLabel: "Vault Progress",
       sealedRemaining: "{locked} more wild ideas on the way",
       openVaultModalCta: "Crack Open All 100 Slots",
-      comingSoonTitle: "NO. 02 Under Lock & Key",
+      comingSoonTitle: "NO. {slot} Under Lock & Key",
       comingSoonDesc:
         "Tuning the next mechanic on the workbench. Tap to rattle the deadbolt.",
       comingSoonLockedToast:

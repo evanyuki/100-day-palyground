@@ -105,6 +105,38 @@ const RAW_GAMES: GameEntry[] = [
     featured: true,
     isSample: false,
   },
+  {
+    number: 2,
+    slug: "peel-lab",
+    title: {
+      zh: "Peel Lab 后壳撕贴乐",
+      en: "Peel Lab",
+    },
+    tagline: {
+      zh: "敢把镭射闪膜贴满一台 iPhone 17 Pro 吗？撕开，只是热身。",
+      en: "Can you cover an iPhone 17 Pro in foil stickers? Peeling one is just the warm-up.",
+    },
+    description: {
+      zh: "进门就有 5 张拆包券，原色贴纸想撕就撕、想贴就贴。每包开出三枚，大约四包里有一包藏着镭射闪膜——三个系列各九个空格，没集齐就会一直空着。后壳怎么排你说了算，把作品分享出去，再领一张券。",
+      en: "Five tear tickets when you arrive, and every matte sticker can be peeled and placed again. Packs deal three stickers, and about one pack in four hides a foil—nine slots in each series stay empty until you fill them. You decide how the case looks. Share the piece and pick up another ticket.",
+    },
+    playUrl: "https://www.bilibili.com/toy/peel-lab/index.html",
+    cover: "/games/peel-lab.jpg",
+    coverAlt: {
+      zh: "Peel Lab 后壳撕贴乐封面：银色 iPhone 17 Pro 后壳特写，贴着完整的 PEEL ME 字贴和比耶的 Peely 小电脑，上方露出 ChatGPT 标志与彩虹星",
+      en: "Peel Lab cover close-up of a silver iPhone 17 Pro back with a full PEEL ME decal, Peely the computer flashing a peace sign, plus the edge of a ChatGPT mark and a rainbow star",
+    },
+    tags: ["casual"],
+    aiTools: ["Codex"],
+    hoursSpent: 8,
+    releaseDate: "2026-12-09",
+    credit: {
+      name: "@chuhaignc",
+      url: "https://x.com/chuhaignc",
+    },
+    featured: true,
+    isSample: false,
+  },
 ];
 
 export const GAMES: readonly GameEntry[] = z

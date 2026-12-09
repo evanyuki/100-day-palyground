@@ -48,3 +48,15 @@ export function getCollectionStats(games: readonly GameEntry[] = GAMES): Collect
 export function formatSlotNumber(num: number): string {
   return String(num).padStart(2, "0");
 }
+
+/** Smallest vault slot that does not yet have a shipped game. */
+export function getNextSealedSlot(
+  totalGames: number = SITE_CONFIG.totalGames,
+  games: readonly GameEntry[] = GAMES,
+): number {
+  const taken = new Set(games.map((game) => game.number));
+  for (let slot = 1; slot <= totalGames; slot += 1) {
+    if (!taken.has(slot)) return slot;
+  }
+  return totalGames;
+}

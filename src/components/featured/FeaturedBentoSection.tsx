@@ -19,6 +19,7 @@ interface FeaturedBentoSectionProps {
   featuredGames: readonly GameEntry[];
   unlockedCount: number;
   totalGames: number;
+  nextSealedSlot: number;
 }
 
 export function FeaturedBentoSection({
@@ -27,6 +28,7 @@ export function FeaturedBentoSection({
   featuredGames,
   unlockedCount,
   totalGames,
+  nextSealedSlot,
 }: FeaturedBentoSectionProps) {
   const reduceMotion = useReducedMotion();
   const { playClick, playLocked, playHoverTick } = useSoundEngine();
@@ -48,6 +50,8 @@ export function FeaturedBentoSection({
   const slot4Game = featuredGames[3];
 
   const lockedCount = Math.max(0, totalGames - unlockedCount);
+  const nextSealedLabel = formatSlotNumber(nextSealedSlot);
+  const comingSoonTitle = dict.featured.comingSoonTitle.replace("{slot}", nextSealedLabel);
   const progressPct = Math.max(2, Math.min(100, Math.round((unlockedCount / totalGames) * 100)));
 
   return (
@@ -174,7 +178,7 @@ export function FeaturedBentoSection({
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold tracking-wider text-ink-muted">
-                    NO. 02
+                    NO. {nextSealedLabel}
                   </span>
                   <LockKey
                     size={18}
@@ -188,7 +192,7 @@ export function FeaturedBentoSection({
 
                 <div className="mt-5">
                   <h3 className="text-base font-bold text-ink">
-                    {dict.featured.comingSoonTitle}
+                    {comingSoonTitle}
                   </h3>
                   <p
                     className={cn(
