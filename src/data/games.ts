@@ -75,18 +75,50 @@ export type GameEntry = z.infer<typeof GameEntrySchema>;
 const RAW_GAMES: GameEntry[] = [
   {
     number: 1,
+    slug: "caramel-pudding",
+    title: {
+      zh: "焦糖布丁",
+      en: "Caramel Pudding",
+    },
+    tagline: {
+      zh: "糖衣还没裂——继续烤到深琥珀，还是现在一勺敲碎？",
+      en: "The sugar crust hasn't cracked yet—torch it to deep amber, or shatter it now?",
+    },
+    description: {
+      zh: "按住喷枪，火焰只烤焦碰到的那一寸，浅金慢慢滚成深琥珀。轻敲炸出细密蛛网，重按整片酥脆塌落。勺背轻拍，蛋奶先陷下去再抖着弹回来，触感直震手腕。舀走的那一口补不回来，想重来只能再端一盘——香草、莓果、抹茶，软硬全由你亲手调。",
+      en: "Hold the torch and the flame only caramelizes where it kisses, turning pale gold into deep amber. Tap lightly for a spiderweb crackle; press harder to collapse the shell in crisp sheets. Pat with the spoon back and the custard dents, then wobbles right back into your wrist. Every bite you scoop is gone for good until you plate a fresh one—vanilla, berry, or matcha, dialed to your exact jiggle.",
+    },
+    playUrl: "https://www.bilibili.com/toy/caramel-pudding/index.html",
+    cover: "/games/caramel-pudding.jpg",
+    coverAlt: {
+      zh: "焦糖布丁免费在线小游戏画面：鼠尾草绿格纹餐桌上的焦糖布丁，糖面烤成琥珀色，白瓷盘边立着薄荷绿焙烤喷枪",
+      en: "Caramel Pudding free browser game screen showing an amber-crusted pudding on a sage gingham table, with a mint pastry torch beside the white plate",
+    },
+    tags: ["casual", "physics"],
+    aiTools: ["Codex"],
+    hoursSpent: 8,
+    releaseDate: "2026-12-10",
+    credit: {
+      name: "@chuhaignc",
+      url: "https://x.com/chuhaignc",
+    },
+    featured: true,
+    isSample: false,
+  },
+  {
+    number: 2,
     slug: "pokequiz",
     title: {
       zh: "PokéQuiz 猜猜我是谁",
       en: "PokéQuiz",
     },
     tagline: {
-      zh: "看剪影只是热身——敢只听叫声，盲猜 151 只初代宝可梦吗？",
-      en: "Silhouettes are just the warm-up—can you name all 151 Kanto Pokémon by cry alone?",
+      zh: "真老粉敢不看图吗？只听叫声，你能盲猜几只初代宝可梦？",
+      en: "Real Gen-1 fans don't need eyes—how many of the 151 Kanto Pokémon can you name by cry alone?",
     },
     description: {
-      zh: "收录关都初代 151 只宝可梦，每局 10 题。从看剪影四选一的普通局、解锁六维雷达图的精英局，一路挑战到只听叫声盲猜的大师局——答对还能解锁闪光形态与隐藏特性，亲手点亮整本初代图鉴。",
-      en: "All 151 Gen-1 Kanto Pokémon across brisk 10-question runs. Warm up with 4-choice silhouettes, unlock 6-stat radar charts in Elite mode, then face cry-only Master rounds to unlock Shinies, hidden abilities, and your full Pokédex.",
+      zh: "收录关都初代全套 151 只宝可梦，每局只要 10 题。从看剪影四选一的普通局、六维雷达精英局，一路闯到只听叫声盲猜的大师局——答对解锁闪光形态与隐藏特性，测测你能亲手点亮多少格童年图鉴。",
+      en: "All 151 original Kanto Pokémon in brisk 10-question runs. Climb from 4-choice silhouettes and 6-stat Elite radar charts to cry-only Master rounds—unlock Shinies, hidden abilities, and prove how much of your childhood Pokédex you truly remember.",
     },
     playUrl: "https://www.bilibili.com/toy/kanto-pokequiz",
     cover: "/games/pokequiz.jpg",
@@ -106,19 +138,19 @@ const RAW_GAMES: GameEntry[] = [
     isSample: false,
   },
   {
-    number: 2,
+    number: 3,
     slug: "peel-lab",
     title: {
-      zh: "Peel Lab 后壳撕贴乐",
+      zh: "Peel Lab",
       en: "Peel Lab",
     },
     tagline: {
-      zh: "敢把镭射闪膜贴满一台 iPhone 17 Pro 吗？撕开，只是热身。",
-      en: "Can you cover an iPhone 17 Pro in foil stickers? Peeling one is just the warm-up.",
+      zh: "开局白送 5 张拆包券！撕出隐藏镭射闪膜，亲手贴满你的 iPhone 17 Pro。",
+      en: "Start with 5 free tear tickets—hunt hidden holographic foils and sticker-bomb your iPhone 17 Pro.",
     },
     description: {
-      zh: "进门就有 5 张拆包券，原色贴纸想撕就撕、想贴就贴。每包开出三枚，大约四包里有一包藏着镭射闪膜——三个系列各九个空格，没集齐就会一直空着。后壳怎么排你说了算，把作品分享出去，再领一张券。",
-      en: "Five tear tickets when you arrive, and every matte sticker can be peeled and placed again. Packs deal three stickers, and about one pack in four hides a foil—nine slots in each series stay empty until you fill them. You decide how the case looks. Share the piece and pick up another ticket.",
+      zh: "进门先领 5 张免费拆包券，原色贴纸随撕随贴不留痕。每包开出 3 枚，平均每 4 包藏着一张镭射闪膜——三个系列各 9 个空位，没集齐就会一直空着吊你胃口。后壳怎么排全由你定，晒出成品还能再白嫖一张新券。",
+      en: "Walk in with 5 free tear tickets and peel-and-place matte decals as many times as you like. Every pack deals three stickers, with roughly 1 in 4 hiding a holographic foil—and 9 empty slots per series waiting to be filled. Style the back plate your way, then share your build to unlock another ticket.",
     },
     playUrl: "https://www.bilibili.com/toy/peel-lab/index.html",
     cover: "/games/peel-lab.jpg",
@@ -137,6 +169,39 @@ const RAW_GAMES: GameEntry[] = [
     featured: true,
     isSample: false,
   },
+  {
+    number: 4,
+    slug: "red-panda-shuihu",
+    title: {
+      zh: "水浒英雄聚首",
+      en: "Heroes Muster",
+    },
+    tagline: {
+      zh: "亲手撕开童年干脆面！50 包一遇的错版宋江、武松，你几包能出？",
+      en: "Rip open a nostalgic snack bag—1-in-50 misprint legends hide among 118 heroes. How fast can you pull one?",
+    },
+    description: {
+      zh: "沿封口亲手撕开包装，听面渣簌簌落下，再翻开今天的手气。118 张全套卡池里，地煞常出、天罡少见、六大恶人稀缺，宋江、林冲、鲁智深、武松的错版更是大约 50 包才现身一张。空位会一直等你补齐；抽重别慌，同稀有度支持 1 对 1 换新卡，集齐战绩还能直接甩给朋友晒脸。",
+      en: "Rip the seal yourself, watch the noodle crumbs fall, and flip your pull. Across 118 collectible cards, Earthly Stars drop often, Heavenly Stars stay rare, the Six Villains play hard to get, and misprints of Song Jiang, Lin Chong, Lu Zhishen, or Wu Song surface roughly once every 50 bags. Duplicates trade 1-for-1 for a missing card of the same tier—then send your count and dare a friend to beat it.",
+    },
+    playUrl: "https://www.bilibili.com/toy/red-panda-shuihu/index.html",
+    cover: "/games/red-panda-shuihu.jpg",
+    coverAlt: {
+      zh: "水浒英雄聚首免费在线小游戏画面：小卖部木桌上悬浮的小熊猫干脆面袋，袋面印着吃面的小熊猫",
+      en: "Heroes Muster free browser game screen showing a red-panda crispy-noodle bag floating above a wooden shop counter",
+    },
+    tags: ["casual"],
+    aiTools: ["Codex"],
+    hoursSpent: 4,
+    releaseDate: "2026-12-10",
+    credit: {
+      name: "@chuhaignc",
+      url: "https://x.com/chuhaignc",
+    },
+    featured: true,
+    isSample: false,
+  },
+
 ];
 
 export const GAMES: readonly GameEntry[] = z
@@ -154,8 +219,8 @@ export function getGameByNumber(num: number): GameEntry | undefined {
 
 export function getFeaturedGames(): GameEntry[] {
   const flagged = GAMES.filter((game) => game.featured);
-  if (flagged.length > 0) return flagged.slice(0, 4);
-  return GAMES.slice(0, 4);
+  if (flagged.length > 0) return flagged.slice(0, 3);
+  return GAMES.slice(0, 3);
 }
 
 export function resolveGameLaunchHref(game: GameEntry, locale: "zh" | "en"): string {
