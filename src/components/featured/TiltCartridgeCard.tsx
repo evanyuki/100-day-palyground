@@ -141,7 +141,7 @@ export function TiltCartridgeCard({
               onClick={playClick}
               className="rounded-md border border-white/10 bg-void/70 px-2 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-amber-coin/45 hover:text-ink"
             >
-              OG
+              {dict.featured.detailBadge}
             </Link>
             <button
               type="button"

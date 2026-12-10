@@ -200,7 +200,7 @@ export function VaultGrid({
                           title={dict.featured.shareCard}
                           className="rounded px-1 py-0.5 font-mono text-[10px] text-ink-secondary transition-colors hover:bg-white/10 hover:text-ink"
                         >
-                          OG
+                          {dict.featured.detailBadge}
                         </Link>
                         <button
                           type="button"

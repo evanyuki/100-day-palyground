@@ -27,8 +27,8 @@ export const SITE_CONFIG = {
       en: "100 AI Arcade",
     },
     tagline: {
-      zh: "不用下载，不用登录。100 款会上瘾的 AI 网页小游戏，点开即玩。",
-      en: "No downloads. No accounts. 100 playable AI mini-games built to steal your next ten minutes.",
+      zh: "免下载、免登录、0 广告。100 款点开 3 秒就上头的 AI 网页小游戏。",
+      en: "Zero downloads. Zero signups. Zero ads. 100 instant AI browser mini-games built to steal your next break.",
     },
   },
   accentHex: "#FFB000",
