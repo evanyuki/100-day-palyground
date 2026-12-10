@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, GearSix, ShareNetwork, X } from "@phosphor-icons/react";
+import { Check, ShareNetwork, X } from "@phosphor-icons/react";
 import type { GameEntry } from "@/data/games";
 import type { Dictionary } from "@/data/i18n";
 import type { Locale } from "@/data/site";
@@ -26,19 +26,10 @@ export function AdventCalendarOverlay({
   dict,
   games,
 }: AdventCalendarOverlayProps) {
-  const {
-    isOpen,
-    isUnwrapping,
-    disableOpenAnim,
-    openWithBox,
-    closeModal,
-    setDisableOpenAnim,
-    completeUnwrap,
-  } = useVaultModal();
+  const { isOpen, isUnwrapping, openWithBox, closeModal, completeUnwrap } = useVaultModal();
   const { playHoverTick, playClick, playCoinUnlock } = useSoundEngine();
 
   const [activeQuarter, setActiveQuarter] = useState<VaultPhase["id"]>("q1");
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const gamesBySlot = useMemo(() => {
@@ -55,10 +46,7 @@ export function AdventCalendarOverlay({
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSettingsOpen(false);
-        closeModal();
-      }
+      if (e.key === "Escape") closeModal();
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -105,16 +93,13 @@ export function AdventCalendarOverlay({
       }}
       onPop={playCoinUnlock}
       onReveal={completeUnwrap}
-      onBackdropClick={() => {
-        setSettingsOpen(false);
-        closeModal();
-      }}
+      onBackdropClick={closeModal}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         className="relative my-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-white/14 bg-panel shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
       >
-        {/* Modal Top Bar (mirrors Advent Calendar controls: Title + Share / Settings / Close) */}
+        {/* Modal top bar: title, share, close */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="font-mono text-xs font-semibold text-amber-coin">
@@ -147,52 +132,15 @@ export function AdventCalendarOverlay({
 
             <button
               type="button"
-              aria-label={dict.vault.modalSettings}
-              aria-expanded={settingsOpen}
-              onClick={() => {
-                playClick();
-                setSettingsOpen((s) => !s);
-              }}
-              className={cn(
-                "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-colors",
-                settingsOpen
-                  ? "border-amber-coin/50 bg-amber-coin/15 text-amber-coin"
-                  : "border-white/12 bg-void text-ink-secondary hover:border-white/25 hover:text-ink"
-              )}
-            >
-              <GearSix size={16} weight="bold" />
-            </button>
-
-            <button
-              type="button"
               aria-label={dict.vault.modalClose}
               onClick={() => {
                 playClick();
-                setSettingsOpen(false);
                 closeModal();
               }}
               className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/12 bg-void text-ink-secondary transition-colors hover:border-white/25 hover:text-ink"
             >
               <X size={16} weight="bold" />
             </button>
-
-            {/* Settings Popover */}
-            {settingsOpen && (
-              <div className="absolute right-0 top-11 z-30 w-60 rounded-xl border border-white/14 bg-panel-elevated p-3 shadow-2xl">
-                <label className="flex cursor-pointer items-center justify-between gap-3 text-xs text-ink">
-                  <span>{dict.vault.disableOpenAnim}</span>
-                  <input
-                    type="checkbox"
-                    checked={disableOpenAnim}
-                    onChange={(e) => {
-                      playClick();
-                      setDisableOpenAnim(e.target.checked);
-                    }}
-                    className="h-4 w-4 accent-amber-coin"
-                  />
-                </label>
-              </div>
-            )}
           </div>
         </div>
 

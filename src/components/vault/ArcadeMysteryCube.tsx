@@ -1,143 +1,157 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { Gift } from "@phosphor-icons/react";
+import type { Material, Mesh, Object3D, Texture } from "three";
+import { createGiftScene } from "@/components/vault/gift-box/giftScene";
 import { cn } from "@/lib/cn";
 
 interface ArcadeMysteryCubeProps {
   size?: "sm" | "md" | "lg";
-  popping?: boolean;
-  shaking?: boolean;
   className?: string;
 }
 
+const BOX_COLOR = "#f5f1e6";
+const RIBBON_COLOR = "#ffb000";
+
 /**
- * Pure-CSS 3D isometric arcade mystery crate with Coin-Op Amber ribbon bands
- * and hinged top lid. Uses CSS keyframes for continuous motion (zero WAAPI errors).
+ * Closed cream-and-amber gift, the same scene as the floating dock box,
+ * scaled down for the vault modal progress cell.
  */
 export function ArcadeMysteryCube({
   size = "md",
-  popping = false,
-  shaking = false,
   className,
 }: ArcadeMysteryCubeProps) {
-  const dims =
-    size === "sm"
-      ? { box: 40, half: 20, lidH: 10 }
-      : size === "lg"
-        ? { box: 84, half: 42, lidH: 20 }
-        : { box: 54, half: 27, lidH: 13 };
+  const hostRef = useRef<HTMLDivElement>(null);
+  const px = size === "sm" ? 84 : size === "lg" ? 128 : 104;
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return undefined;
+
+    const reduce =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const canvas = document.createElement("canvas");
+    canvas.className = "pointer-events-none block h-full w-full";
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
+
+    let gift: ReturnType<typeof createGiftScene> | null = null;
+    let raf = 0;
+    let last = 0;
+    let time = 1.4;
+    let disposed = false;
+
+    const showFallback = () => {
+      const fallback = host.querySelector<HTMLElement>("[data-gift-fallback]");
+      if (fallback) fallback.style.opacity = "1";
+    };
+
+    try {
+      gift = createGiftScene({
+        theme: "dark",
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        distance: 4.9,
+        boxColor: BOX_COLOR,
+        ribbonColor: RIBBON_COLOR,
+      });
+      gift.attach(canvas);
+      const sizePx = Math.max(1, host.clientWidth || px);
+      gift.resize(sizePx, sizePx);
+      gift.idle(time, reduce ? 1 : 0);
+      gift.render();
+    } catch {
+      gift = null;
+      canvas.remove();
+      showFallback();
+    }
+
+    const loop = (now: number) => {
+      raf = 0;
+      if (disposed || !gift || document.hidden) return;
+      const dt = last ? Math.min(0.034, (now - last) / 1000) : 0;
+      last = now;
+      time += dt;
+      gift.idle(time);
+      gift.render();
+      raf = requestAnimationFrame(loop);
+    };
+
+    const startLoop = () => {
+      if (disposed || raf || !gift || reduce || document.hidden) return;
+      last = 0;
+      raf = requestAnimationFrame(loop);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+        return;
+      }
+      startLoop();
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    startLoop();
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (!gift || disposed) return;
+      const next = Math.max(1, Math.round(host.clientWidth));
+      gift.resize(next, next);
+      gift.render();
+    });
+    resizeObserver.observe(host);
+
+    return () => {
+      disposed = true;
+      if (raf) cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
+      resizeObserver.disconnect();
+
+      if (gift) {
+        gift.scene.traverse((object: Object3D) => {
+          const mesh = object as Mesh;
+          mesh.geometry?.dispose();
+          const raw = mesh.material;
+          const materials: Material[] = Array.isArray(raw)
+            ? raw
+            : raw
+              ? [raw]
+              : [];
+          materials.forEach((material) => {
+            Object.values(material).forEach((value: unknown) => {
+              if (value && typeof value === "object" && "isTexture" in value) {
+                (value as Texture).dispose();
+              }
+            });
+            material.dispose();
+          });
+        });
+        gift.scene.environment?.dispose();
+        const renderer = gift.getRenderer();
+        renderer?.dispose();
+        renderer?.forceContextLoss();
+      }
+      canvas.remove();
+    };
+  }, [px]);
 
   return (
     <div
-      className={cn("relative inline-flex items-center justify-center select-none", className)}
-      style={{
-        width: dims.box * 1.35,
-        height: dims.box * 1.35,
-        perspective: 600,
-      }}
+      ref={hostRef}
+      aria-hidden="true"
+      className={cn("relative shrink-0", className)}
+      style={{ width: px, height: px }}
     >
-      {/* Warm ambient amber glow beneath crate */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-2 rounded-full bg-amber-coin/25 blur-lg"
-      />
-
-      {/* Floating ambient pixel sparkles */}
       <span
-        aria-hidden="true"
-        className="animate-cube-sparkle pointer-events-none absolute left-1 top-1 h-1.5 w-1.5 rounded-[1px] bg-amber-coin"
-      />
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: "0.75s" }}
-        className="animate-cube-sparkle pointer-events-none absolute right-1 top-2.5 h-1 w-1 rounded-[1px] bg-ink"
-      />
-
-      {/* Isometric cube assembly */}
-      <div
-        style={{
-          width: dims.box,
-          height: dims.box,
-          transformStyle: "preserve-3d",
-          transform: "rotateX(-24deg) rotateY(34deg)",
-        }}
-        className={cn(
-          "relative",
-          shaking ? "animate-cube-rattle" : "animate-cube-float"
-        )}
+        data-gift-fallback
+        style={{ opacity: 0 }}
+        className="pointer-events-none absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-coin/50 bg-[#f5f1e6] text-amber-coin shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
       >
-        {/* Front face */}
-        <div
-          className="absolute inset-0 overflow-hidden rounded-[4px] border border-amber-coin/45 bg-gradient-to-b from-[#1e2436] to-[#111521]"
-          style={{ transform: `translateZ(${dims.half}px)` }}
-        >
-          <span className="absolute inset-y-0 left-1/2 w-[22%] -translate-x-1/2 bg-amber-coin shadow-[0_0_12px_rgba(255,176,0,0.6)]" />
-          <span className="absolute inset-x-0 top-1/2 h-[18%] -translate-y-1/2 bg-amber-coin/85" />
-        </div>
-
-        {/* Right face */}
-        <div
-          className="absolute inset-0 overflow-hidden rounded-[4px] border border-amber-coin/30 bg-gradient-to-b from-[#151a28] to-[#0c0f18]"
-          style={{ transform: `rotateY(90deg) translateZ(${dims.half}px)` }}
-        >
-          <span className="absolute inset-y-0 left-1/2 w-[22%] -translate-x-1/2 bg-amber-coin/80" />
-          <span className="absolute inset-x-0 top-1/2 h-[18%] -translate-y-1/2 bg-amber-coin/65" />
-        </div>
-
-        {/* Left face */}
-        <div
-          className="absolute inset-0 rounded-[4px] border border-white/10 bg-[#101420]"
-          style={{ transform: `rotateY(-90deg) translateZ(${dims.half}px)` }}
-        />
-
-        {/* Back face */}
-        <div
-          className="absolute inset-0 rounded-[4px] border border-white/10 bg-[#0d1019]"
-          style={{ transform: `rotateY(180deg) translateZ(${dims.half}px)` }}
-        />
-
-        {/* Inner golden glow seam visible during charge / pop */}
-        {(shaking || popping) && (
-          <div
-            className="absolute inset-0 rounded-[4px] bg-amber-coin blur-xs"
-            style={{ transform: `rotateX(90deg) translateZ(${dims.half - 2}px)` }}
-          />
-        )}
-
-        {/* Hinged top lid that pops open during unwrap */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            transformStyle: "preserve-3d",
-            transition: "transform 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease-out",
-            transform: popping
-              ? `translateY(${-dims.box * 0.95}px) rotateX(38deg) rotateZ(-16deg)`
-              : "translateY(0px)",
-            opacity: popping ? 0 : 1,
-          }}
-        >
-          {/* Top face */}
-          <div
-            className="absolute inset-0 overflow-hidden rounded-[4px] border border-amber-coin/70 bg-gradient-to-br from-[#2b3248] to-[#171c2b]"
-            style={{ transform: `rotateX(90deg) translateZ(${dims.half}px)` }}
-          >
-            <span className="absolute inset-y-0 left-1/2 w-[24%] -translate-x-1/2 bg-amber-coin" />
-            <span className="absolute inset-x-0 top-1/2 h-[24%] -translate-y-1/2 bg-amber-coin" />
-            <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-ink shadow-[0_0_8px_#FFB000]" />
-          </div>
-
-          {/* Front lip rim */}
-          <div
-            className="absolute inset-x-[-2px] top-0 rounded-t-[3px] border border-amber-coin/55 bg-[#23293d]"
-            style={{
-              height: dims.lidH,
-              transform: `translateZ(${dims.half + 1.5}px)`,
-            }}
-          >
-            <span className="absolute inset-y-0 left-1/2 w-[22%] -translate-x-1/2 bg-amber-coin" />
-          </div>
-        </div>
-      </div>
+        <Gift size={24} weight="duotone" />
+      </span>
     </div>
   );
 }

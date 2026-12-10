@@ -7,54 +7,23 @@ import {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 interface VaultModalContextValue {
   isOpen: boolean;
   isUnwrapping: boolean;
-  disableOpenAnim: boolean;
   openWithBox: () => void;
   openImmediate: () => void;
   closeModal: () => void;
-  setDisableOpenAnim: (val: boolean) => void;
   completeUnwrap: () => void;
 }
 
 const VaultModalContext = createContext<VaultModalContextValue | null>(null);
-const ANIM_PREF_KEY = "arcade_vault_disable_open_anim";
-const ANIM_EVENT = "arcade-vault-anim-pref-change";
-
-function subscribeAnimPref(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(ANIM_EVENT, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(ANIM_EVENT, callback);
-  };
-}
-
-function getAnimPrefSnapshot(): boolean {
-  try {
-    return localStorage.getItem(ANIM_PREF_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function getAnimPrefServerSnapshot(): boolean {
-  return false;
-}
 
 export function VaultModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUnwrapping, setIsUnwrapping] = useState(false);
-  const disableOpenAnim = useSyncExternalStore(
-    subscribeAnimPref,
-    getAnimPrefSnapshot,
-    getAnimPrefServerSnapshot
-  );
 
   useEffect(() => {
     const syncHash = () => {
@@ -70,27 +39,18 @@ export function VaultModalProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const setDisableOpenAnim = useCallback((val: boolean) => {
-    try {
-      localStorage.setItem(ANIM_PREF_KEY, val ? "1" : "0");
-    } catch {
-      // Ignore storage access errors
-    }
-    window.dispatchEvent(new Event(ANIM_EVENT));
-  }, []);
-
   const openWithBox = useCallback(() => {
     if (isOpen || isUnwrapping) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (disableOpenAnim || prefersReduced) {
+    if (prefersReduced) {
       setIsOpen(true);
       return;
     }
     setIsUnwrapping(true);
-  }, [disableOpenAnim, isOpen, isUnwrapping]);
+  }, [isOpen, isUnwrapping]);
 
   const completeUnwrap = useCallback(() => {
     setIsUnwrapping(false);
@@ -114,23 +74,12 @@ export function VaultModalProvider({ children }: { children: ReactNode }) {
     () => ({
       isOpen,
       isUnwrapping,
-      disableOpenAnim,
       openWithBox,
       openImmediate,
       closeModal,
-      setDisableOpenAnim,
       completeUnwrap,
     }),
-    [
-      isOpen,
-      isUnwrapping,
-      disableOpenAnim,
-      openWithBox,
-      openImmediate,
-      closeModal,
-      setDisableOpenAnim,
-      completeUnwrap,
-    ]
+    [isOpen, isUnwrapping, openWithBox, openImmediate, closeModal, completeUnwrap]
   );
 
   return <VaultModalContext.Provider value={value}>{children}</VaultModalContext.Provider>;
