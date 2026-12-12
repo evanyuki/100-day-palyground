@@ -40,7 +40,7 @@ export const GameEntrySchema = z.object({
         val.startsWith("https://") ||
         val.startsWith("http://") ||
         val.startsWith("/"),
-      "playUrl must be empty, a relative path, or an http(s) URL"
+      "playUrl must be empty, a relative path, or an http(s) URL",
     ),
   cover: z.string().min(1),
   coverAlt: LocalizedTextSchema,
@@ -56,7 +56,7 @@ export const GameEntrySchema = z.object({
         .string()
         .refine(
           (val) => val.startsWith("https://") || val.startsWith("http://"),
-          "credit.url must be an http(s) URL"
+          "credit.url must be an http(s) URL",
         )
         .optional(),
     })
@@ -75,6 +75,38 @@ export type GameEntry = z.infer<typeof GameEntrySchema>;
 const RAW_GAMES: GameEntry[] = [
   {
     number: 1,
+    slug: "glass-buckshot",
+    title: {
+      zh: "玻璃轮盘",
+      en: "Glass Buckshot",
+    },
+    tagline: {
+      zh: "再按一颗倍率翻倍，踩错一格退回第 1 关——心跳响起时，你还敢落指吗？",
+      en: "One more key doubles your gain; one fracture resets you to Stage 1. When the heartbeat starts, dare you press?",
+    },
+    description: {
+      zh: "25 颗折射玻璃键下藏着暗裂，踩错一颗整盘炸碎、退回第 1 关。零压青光一按共振掀开整圈，细纹、琥珀、血红蛛网如实预告周围八格暗雷——你越会算，越难收手。亮过半盘踏入贪婪区，灯暗只剩心跳，新增倍率直接翻倍，从 1,000 分一路冲向第 12 关 1,500 万分。每盘支持 SHA-256 验盘，每日同盘首战定胜负，输了赖不了机器。",
+      en: "Hidden fractures lurk under 25 glass keys—hit one and you drop straight back to Stage 1. Yet you aren't guessing blind: cyan triggers chain resonance, while hairline, amber, and crimson cracks map all eight neighbors, making every next tap harder to resist. Pass halfway into the Greed Zone and the lights dim to a heartbeat as multiplier gains double, climbing from 1,000 to 15,000,000 across 12 stages. Provably fair via SHA-256, plus a one-shot Daily Board—no blaming the machine.",
+    },
+    playUrl: "https://www.bilibili.com/toy/glass-buckshot/index.html",
+    cover: "/games/glass-buckshot.jpg",
+    coverAlt: {
+      zh: "玻璃轮盘 Glass Buckshot 免费在线小游戏画面：暗黑实验仪界面中央的 5×5 冰蓝折射玻璃键盘，部分键帽亮出青蓝宝石与琥珀、血红应力裂纹，上方显示 8.50× 倍率与贪婪区进度条",
+      en: "Glass Buckshot free browser game screen showing a 5×5 ice-blue refractive glass keyboard on a dark lab console, with lit keys glowing cyan, amber, and crimson stress cracks below an 8.50× multiplier readout and Greed Zone meter",
+    },
+    tags: ["strategy", "puzzle"],
+    aiTools: ["Codex"],
+    hoursSpent: 8,
+    releaseDate: "2026-12-12",
+    credit: {
+      name: "@chuhaignc",
+      url: "https://x.com/chuhaignc",
+    },
+    featured: true,
+    isSample: false,
+  },
+  {
+    number: 2,
     slug: "caramel-pudding",
     title: {
       zh: "焦糖布丁",
@@ -98,38 +130,6 @@ const RAW_GAMES: GameEntry[] = [
     aiTools: ["Codex"],
     hoursSpent: 8,
     releaseDate: "2026-12-10",
-    credit: {
-      name: "@chuhaignc",
-      url: "https://x.com/chuhaignc",
-    },
-    featured: true,
-    isSample: false,
-  },
-  {
-    number: 2,
-    slug: "pokequiz",
-    title: {
-      zh: "PokéQuiz 猜猜我是谁",
-      en: "PokéQuiz",
-    },
-    tagline: {
-      zh: "真老粉敢不看图吗？只听叫声，你能盲猜几只初代宝可梦？",
-      en: "Real Gen-1 fans don't need eyes—how many of the 151 Kanto Pokémon can you name by cry alone?",
-    },
-    description: {
-      zh: "收录关都初代全套 151 只宝可梦，每局只要 10 题。从看剪影四选一的普通局、六维雷达精英局，一路闯到只听叫声盲猜的大师局——答对解锁闪光形态与隐藏特性，测测你能亲手点亮多少格童年图鉴。",
-      en: "All 151 original Kanto Pokémon in brisk 10-question runs. Climb from 4-choice silhouettes and 6-stat Elite radar charts to cry-only Master rounds—unlock Shinies, hidden abilities, and prove how much of your childhood Pokédex you truly remember.",
-    },
-    playUrl: "https://www.bilibili.com/toy/kanto-pokequiz",
-    cover: "/games/pokequiz.jpg",
-    coverAlt: {
-      zh: "PokéQuiz 宝可梦猜猜我是谁免费在线小游戏界面：复古关都电视机剪影画面与普通、精英、大师三级挑战菜单",
-      en: "PokéQuiz Kanto Vision free browser mini-game screen showing a retro TV Pokémon silhouette alongside Normal, Elite, and Master challenge modes",
-    },
-    tags: ["casual"],
-    aiTools: ["Codex"],
-    hoursSpent: 4,
-    releaseDate: "2026-12-08",
     credit: {
       name: "@chuhaignc",
       url: "https://x.com/chuhaignc",
@@ -201,7 +201,38 @@ const RAW_GAMES: GameEntry[] = [
     featured: true,
     isSample: false,
   },
-
+  {
+    number: 5,
+    slug: "pokequiz",
+    title: {
+      zh: "PokéQuiz 猜猜我是谁",
+      en: "PokéQuiz",
+    },
+    tagline: {
+      zh: "真老粉敢不看图吗？只听叫声，你能盲猜几只初代宝可梦？",
+      en: "Real Gen-1 fans don't need eyes—how many of the 151 Kanto Pokémon can you name by cry alone?",
+    },
+    description: {
+      zh: "收录关都初代全套 151 只宝可梦，每局只要 10 题。从看剪影四选一的普通局、六维雷达精英局，一路闯到只听叫声盲猜的大师局——答对解锁闪光形态与隐藏特性，测测你能亲手点亮多少格童年图鉴。",
+      en: "All 151 original Kanto Pokémon in brisk 10-question runs. Climb from 4-choice silhouettes and 6-stat Elite radar charts to cry-only Master rounds—unlock Shinies, hidden abilities, and prove how much of your childhood Pokédex you truly remember.",
+    },
+    playUrl: "https://www.bilibili.com/toy/kanto-pokequiz",
+    cover: "/games/pokequiz.jpg",
+    coverAlt: {
+      zh: "PokéQuiz 宝可梦猜猜我是谁免费在线小游戏界面：复古关都电视机剪影画面与普通、精英、大师三级挑战菜单",
+      en: "PokéQuiz Kanto Vision free browser mini-game screen showing a retro TV Pokémon silhouette alongside Normal, Elite, and Master challenge modes",
+    },
+    tags: ["casual"],
+    aiTools: ["Codex"],
+    hoursSpent: 4,
+    releaseDate: "2026-12-08",
+    credit: {
+      name: "@chuhaignc",
+      url: "https://x.com/chuhaignc",
+    },
+    featured: true,
+    isSample: false,
+  },
 ];
 
 export const GAMES: readonly GameEntry[] = z
@@ -223,7 +254,10 @@ export function getFeaturedGames(): GameEntry[] {
   return GAMES.slice(0, 3);
 }
 
-export function resolveGameLaunchHref(game: GameEntry, locale: "zh" | "en"): string {
+export function resolveGameLaunchHref(
+  game: GameEntry,
+  locale: "zh" | "en",
+): string {
   if (game.playUrl && game.playUrl.length > 0) {
     return game.playUrl;
   }
